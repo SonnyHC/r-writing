@@ -5,7 +5,7 @@ description: Write, refactor, and review R scripts for clinicians who know basic
 
 # R-writing
 
-Write for clinicians who know basic R and want to run, inspect, and edit their own analyses. Choose the simplest script that does the requested job. Preserve the meaning of computations when refactoring, and keep choices that affect the results visible in the code.
+Write for clinicians who know basic R and want to run, inspect, and edit their own analyses. Write a short script in the order the operations occur, with each statement expressing a clear operation. Readers should be able to work from top to bottom, inspect results, and edit settings in place. Preserve the meaning of computations when refactoring, and keep choices that affect the results visible in the code.
 
 ## Thirteen writing rules
 
@@ -32,8 +32,8 @@ Keep this section order and preserve computational dependencies. When the user a
 - Prefer `select()`, `filter()`, `mutate()`, `summarise()`, `arrange()`, `pivot_longer()`, and `*_join()` with explicit join keys.
 - Combine consecutive transformations in a short pipeline when they read clearly together. Split the pipeline when a named intermediate would help the reader follow a step.
 - For matrix subsetting, alignment, and merging, use familiar base R operations such as indexing, `match()`, `intersect()`, and `cbind()`. Write steps that are easy to run individually. Avoid repeated data structure conversions just to add a pipe.
-- Keep each pipeline short enough to follow and run on its own. Preserve steps that affect the result when simplifying the code.
-- Use `<-` for assignment, two-space indentation, and full `TRUE`/`FALSE` values. Put arguments on separate lines in long calls.
+- Organize code into short blocks that follow the analysis steps. Keep statements for the same step together, separate steps with a blank line, and format similar operations consistently.
+- Use `<-` for assignment, two-space indentation, and full `TRUE`/`FALSE` values. Keep short ordinary function calls on one line. Break long calls across lines by argument or logical level. For ggplot, follow the layer and mapping layout in rule 4.
 
 ### 3. Use meaningful snake_case names
 
