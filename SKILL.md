@@ -31,7 +31,7 @@ Keep this section order and preserve computational dependencies. When the user a
 - Prefer `%>%` for data frame transformations and retain it as the default pipe. Combine it with familiar base R functions when that makes the code easy to understand and edit.
 - Prefer `select()`, `filter()`, `mutate()`, `summarise()`, `arrange()`, `pivot_longer()`, and `*_join()` with explicit join keys.
 - Combine consecutive transformations in a short pipeline when they read clearly together. Split the pipeline when a named intermediate would help the reader follow a step.
-- Keep clear vectorized expressions where they fit. Avoid repeated data structure conversions just to add a pipe.
+- For matrix subsetting, alignment, and merging, use familiar base R operations such as indexing, `match()`, `intersect()`, and `cbind()`. Write steps that are easy to run individually. Avoid repeated data structure conversions just to add a pipe.
 - Keep each pipeline short enough to follow and run on its own. Preserve steps that affect the result when simplifying the code.
 - Use `<-` for assignment, two-space indentation, and full `TRUE`/`FALSE` values. Put arguments on separate lines in long calls.
 
@@ -81,7 +81,7 @@ Keep the section headings and comment only on important decisions. Explain why a
 ### 7. Name useful results and share plot settings when needed
 
 - Keep variables the calculation needs, such as a fitted model or a running total in a loop. A named intermediate can make a step easier to follow even when it is used only once. Also keep results the reader wants to inspect, reuse, or export.
-- Remove redundant aliases and duplicate copies. Give raw and cleaned data distinct names when both are needed. Use the existing data frame directly when it already contains the columns for the next step or plot.
+- Within a stage, the same working object can be updated at each step. Keep separately named stage results when you need to revisit, compare, or reuse them. Remove redundant aliases and duplicate copies. Use the existing data frame directly when it already contains the columns for the next step or plot.
 - Define and reuse `plot_theme` and `plot_colors` near the plots in "Visualize" when several figures share them. Put settings for a single plot directly in its layers. Use named vectors for categorical colors, with names matching the actual categories. Write dimensions, point sizes, opacity, and similar values where they are used.
 
 ### 8. Write parameters where they are used
@@ -100,7 +100,7 @@ Keep the section headings and comment only on important decisions. Explain why a
 - Keep data handling and formatting consistent throughout. Combine familiar base R and tidyverse functions as appropriate. Do not use `attach()`.
 - Prefer existing vectorized functions and suitable data transformations. Use clear conventional `for` loops for simple repeated operations, with meaningful snake_case loop variables.
 - By default, omit predefined custom functions, general wrappers, and anonymous functions inside `map_*()`. Write analysis, plotting, and export steps directly in their sections. Wrap steps in functions when the user explicitly requests functions or reusable interfaces.
-- Keep each section's inputs, processing statements, and results easy to inspect. Avoid extra abstraction just to make every call look alike.
+- After import or transformation, inspect results as needed with direct calls such as `head()`, `dim()`, `range()`, `table()`, or `sum(is.na(raw_data))`. Omit extra print wrappers and log objects for these checks.
 
 ### 10. Add brief usage notes
 
