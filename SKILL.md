@@ -11,7 +11,7 @@ Write for clinicians who know basic R and want to run, inspect, and edit their o
 
 ### 1. Organize code into six sections
 
-In a complete script, use the following comment headings in order, each on its own line.
+Use these comment headings for the main sections of a complete script, each on its own line.
 
 ```r
 # 1. Load packages
@@ -24,7 +24,7 @@ In a complete script, use the following comment headings in order, each on its o
 
 Load the required packages at the top. Read inputs with paths in the read calls, then group the cleaning steps together. Run the analysis in order using familiar functions, vectorized expressions, or clear loops. Set plot options near the plots. Save the requested outputs together and finish with `sessionInfo()`.
 
-Keep this section order and preserve computational dependencies. When the user asks for a function or plotting fragment, return that fragment with the relevant section heading.
+Follow the order in which the reader makes decisions. Place diagnostic plots used to choose settings immediately before the relevant filter or model. Put plots that present results in the visualization section. When the user asks for a function or plotting fragment, return that fragment with the relevant section heading.
 
 ### 2. Follow tidyverse style
 
@@ -47,7 +47,7 @@ Keep this section order and preserve computational dependencies. When the user a
 - Put `ggplot()`, each `geom_*()` and `stat_*()`, scales, coordinates, labels, and themes on separate lines or in separate multiline calls. Place `+` at the end of the preceding line.
 - Put each mapping argument inside `aes()` on its own line. Keep multiple layers or mappings off the same line.
 - Split calls to `labs()`, `theme()`, and geometric layers across lines when they have several arguments.
-- Give plot objects descriptive names. Set `plot`, dimensions, and units explicitly in `ggsave()`.
+- Draw a plot directly when the reader only needs to inspect it. Name plots that will be modified, reused, or exported. Set `plot`, dimensions, and units explicitly in `ggsave()`.
 
 This boxplot uses columns already present in `clean_data`. The horizontal axis identifies each category, so the legend would repeat those labels. The plot has a name for export.
 
@@ -75,8 +75,8 @@ Keep the section headings and comment only on important decisions. Explain why a
 
 - Keep all package-loading statements in the opening "Load packages" section. Use `package::function()` later when it helps identify a function's source.
 - Load required packages with `library()` at the top. For optional features, store an availability flag from `requireNamespace(..., quietly = TRUE)` there, then call functions through `package::function()`. Omit custom wrappers for package loading.
-- When the working directory is already the project root, use relative paths such as `"data/input.csv"` directly in read and write calls. Use `setwd()` in "Import data" only when the working directory needs to change, and use the actual project directory.
-- Use `file.path()` when a path needs to be built from parts. A tool such as `here` is useful when the project already relies on it or the script needs to locate the project from different working directories. Briefly explain its purpose on first use.
+- Include only the working directory and the files the script reads or writes. When running from the project root, use relative paths directly, as in `read.csv("data/input.csv")`. If the working directory needs to change, call `setwd()` once before import.
+- Use `file.path()` to combine a directory and a file name when iterating over files. For routine reads and writes, call the relevant function directly. Omit directory discovery, fallback paths, and checks before each file operation.
 
 ### 7. Name useful results and share plot settings when needed
 
@@ -85,6 +85,9 @@ Keep the section headings and comment only on important decisions. Explain why a
 - Define and reuse `plot_theme` and `plot_colors` near the plots in "Visualize" when several figures share them. Put settings for a single plot directly in its layers. Use named vectors for categorical colors, with names matching the actual categories. Write dimensions, point sizes, opacity, and similar values where they are used.
 
 ### 8. Write parameters where they are used
+
+- When a threshold depends on the data, first display the unfiltered distribution, relationships between measures, or a summary. For multiple samples, show how they differ. Let the reader run this part before entering a threshold in the filter that follows. Keep all observations until a threshold has been chosen.
+- Use settings supplied by the user or fixed by the study design. When adapting a tutorial, follow how it guides the reader from the data to a choice. Choose values for the current data. When applying a filter, show counts before and after and record the value used.
 
 - Put thresholds, groups, test methods, adjustment methods, confidence levels, resampling counts, and export settings directly in the relevant calls or filter expressions. This lets the user inspect results and edit the corresponding code in place.
 - Write an important choice explicitly in its call, as in `p.adjust(p_value, method = "BH")` when the analysis uses that adjustment. Write a threshold once in its filter, then reuse the result or flag in subsequent calculations, plots, and exports.
@@ -99,8 +102,9 @@ Keep the section headings and comment only on important decisions. Explain why a
 - When functionality and effort are similar, choose the approach the user knows better and can read more easily. Avoid adding packages or abstractions just for code style.
 - Keep data handling and formatting consistent throughout. Combine familiar base R and tidyverse functions as appropriate. Do not use `attach()`.
 - Prefer existing vectorized functions and suitable data transformations. Use clear conventional `for` loops for simple repeated operations, with meaningful snake_case loop variables.
-- By default, omit predefined custom functions, general wrappers, and anonymous functions inside `map_*()`. Write analysis, plotting, and export steps directly in their sections. Wrap steps in functions when the user explicitly requests functions or reusable interfaces.
-- After import or transformation, inspect results as needed with direct calls such as `head()`, `dim()`, `range()`, `table()`, or `sum(is.na(raw_data))`. Omit extra print wrappers and log objects for these checks.
+- When a reader finds a script hard to follow or asks to work from a tutorial, put the operations in the main script in execution order. Make the filter or function argument to edit easy to find. Give distinct steps their own lines and avoid mode switches or configuration tables that obscure which statements run.
+- Call analysis, plotting, and export functions directly. Let read and write functions report the common errors they already handle. Omit preflight checks, rule tables, and wrappers that do not inform an analysis decision.
+- Check results where they guide the next step. For example, use `table()` to inspect group sizes or check sample pairing before a paired analysis. If several steps genuinely require the same file operation, write it once.
 
 ### 10. Add brief usage notes
 
