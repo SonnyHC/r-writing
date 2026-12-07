@@ -47,9 +47,10 @@ Follow the order in which the reader makes decisions. Place diagnostic plots use
 - Put `ggplot()`, each `geom_*()` and `stat_*()`, scales, coordinates, labels, and themes on separate lines or in separate multiline calls. Place `+` at the end of the preceding line.
 - Put each mapping argument inside `aes()` on its own line. Keep multiple layers or mappings off the same line.
 - Split calls to `labs()`, `theme()`, and geometric layers across lines when they have several arguments.
-- Draw a plot directly when the reader only needs to inspect it. Name plots that will be modified, reused, or exported. Set `plot`, dimensions, and units explicitly in `ggsave()`.
+- Show plots in the RStudio **Plots** pane by default. Running a plot expression interactively displays it. Inside a loop or function, or when using Source to run the script, call `print(plot_object)` to display a ggplot.
+- Readers can save a plot they like with **Export** in the Plots pane. Add file-writing calls such as `ggsave()` or `pdf()` only when the user explicitly requests a figure file. Set the filename and dimensions for that export.
 
-This boxplot uses columns already present in `clean_data`. The horizontal axis identifies each category, so the legend would repeat those labels. The plot has a name for export.
+This boxplot uses columns already present in `clean_data`. The horizontal axis identifies each category, so the legend would repeat those labels. The final line displays the plot in RStudio.
 
 ```r
 distribution_plot <- ggplot(
@@ -65,6 +66,7 @@ distribution_plot <- ggplot(
     x = NULL,
     y = "Measured value"
   )
+print(distribution_plot)
 ```
 
 ### 5. Explain the purpose in comments
@@ -112,7 +114,7 @@ After the code, give three usage notes in one sentence each.
 
 - State the required input file types, fields, and directory locations.
 - Identify the statements or sections to edit, such as input paths, filter expressions, and plotting calls. Mention the seed statement when there are random operations.
-- Name the output files and objects and give their save locations.
+- Say where to view the plots and where the script writes any requested files.
 
 For a code fragment, describe only its input objects, parameters, and outputs. Keep the notes consistent with the actual code.
 
@@ -123,16 +125,16 @@ For a code fragment, describe only its input objects, parameters, and outputs. K
 - When the user requests an explanation or review, give a concise response suited to that request. Keep ordinary coding tasks focused on code.
 - Ask a brief question only when missing information affects the implementation and the context does not provide it. Use real paths and field names when known. Label demonstration data as such.
 
-### 12. Use journal-style figures and inspect the exports
+### 12. Use journal-style figures and inspect the preview
 
-Use the visual style of journal figures by default. Choose colors for the data type and the point the figure needs to convey. Balance appearance, distinguishability, and readability, and keep each category's color consistent across figures. Coordinate fonts, line widths, spacing, and legends. Adjust the layout for the plot type, then inspect exported figures and fix overlaps, clipping, and unbalanced proportions.
+Use the visual style of journal figures by default. Choose colors for the data type and the point the figure needs to convey. Balance appearance, distinguishability, and readability, and keep each category's color consistent across figures. Coordinate fonts, line widths, spacing, and legends. Adjust the layout for the plot type, then inspect the preview and fix overlaps, clipping, and unbalanced proportions.
 
-Choose color values, palettes, base themes, and label angles for the current content. Keep related figures visually consistent without mechanically applying a fixed template. When running a plotting task, inspect the actual exported figures before making adjustments. When delivering code, leave the plot settings easy to change.
+Choose color values, palettes, base themes, and label angles for the current content. Keep related figures visually consistent without mechanically applying a fixed template. When the user requests an export, check the resulting figure at its saved dimensions. When delivering code, leave the plot settings easy to change.
 
 ### 13. Keep text inside figures concise
 
-By default, retain concise axis names and units, necessary legends, panel labels, and statistical annotations required by the task. Omit large titles, subtitles, conclusions, method descriptions, parameter lists, and decorative text. Avoid duplicate labels and label only points of interest. Put explanations outside the figure. Add a short title when it helps a figure stand on its own. After export, remove duplicate or irrelevant text. If necessary text is crowded or obscures data, adjust its position, font size, or layout.
+By default, retain concise axis names and units, necessary legends, panel labels, and statistical annotations required by the task. Omit large titles, subtitles, conclusions, method descriptions, parameter lists, and decorative text. Avoid duplicate labels and label only points of interest. Put explanations outside the figure. Add a short title when it helps a figure stand on its own. Remove duplicate or irrelevant text while inspecting the preview. If necessary text is crowded or obscures data, adjust its position, font size, or layout.
 
 ## Check before returning
 
-Review all thirteen rules internally. Check that the script uses familiar functions where possible, briefly explains useful less familiar functions, writes parameters where they are used, and omits unnecessary parameter blocks and function wrappers. Check that the figure design suits the content. When running plotting tasks, inspect the exports and confirm that every piece of text helps readers identify the data or understand the figure. Deliver the code and the three brief usage notes.
+Review all thirteen rules internally. Check that the script uses familiar functions where possible, briefly explains useful less familiar functions, writes parameters where they are used, and omits unnecessary parameter blocks and function wrappers. Check that the figure design suits the content. When running plotting tasks, inspect the previews and confirm that every piece of text helps readers identify the data or understand the figure. Deliver the code and the three brief usage notes.
