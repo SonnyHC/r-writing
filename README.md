@@ -2,7 +2,7 @@
 
 An agent skill for clinicians who know basic R and want short scripts they can run and edit one section at a time.
 
-The 13 rules cover writing, refactoring, and reviewing R code. Use short `%>%` pipelines for steps that read clearly together. Keep variables the calculation needs and name intermediate results when they help explain a step, even if they are used only once. Write important settings directly in the calls they affect. Scripts display figures in your IDE’s Plots pane for review. In Positron, open **View > Plots**, use the arrows to browse, and choose **Save plot** to keep a figure.
+The 13 rules cover writing, refactoring, and reviewing R code. Use short `%>%` pipelines for steps that read clearly together. Keep variables the calculation needs and name intermediate results when they help explain a step, even if they are used only once. Write important settings directly in the calls they affect. Scripts preview figures directly and add export code only when a figure file is requested.
 
 The skill describes coding and presentation style. The task determines the analysis method and its parameters.
 

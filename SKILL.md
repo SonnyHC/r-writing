@@ -47,10 +47,10 @@ Follow the order in which the reader makes decisions. Place diagnostic plots use
 - Put `ggplot()`, each `geom_*()` and `stat_*()`, scales, coordinates, labels, and themes on separate lines or in separate multiline calls. Place `+` at the end of the preceding line.
 - Put each mapping argument inside `aes()` on its own line. Keep multiple layers or mappings off the same line.
 - Split calls to `labs()`, `theme()`, and geometric layers across lines when they have several arguments.
-- Show plots in the **Plots** pane of the reader’s current IDE by default. Running a plot expression interactively displays it. Inside a loop or function, or when using `source()` to run the script, call `print(plot_object)` to display a ggplot.
-- In Positron, open **View > Plots**, browse earlier and later plots with the toolbar arrows, and select **Save plot** to save the one on display. Add file-writing calls such as `ggsave()` or `pdf()` only when the user explicitly requests a figure file. Set the filename and dimensions for that export.
+- Preview figures directly. Inside a loop or function, use `print(plot_object)` to display a ggplot.
+- Add export calls such as `ggsave()` or `pdf()` only when the user requests a figure file.
 
-This boxplot uses columns already present in `clean_data`. The horizontal axis identifies each category, so the legend would repeat those labels. The final line displays the plot in the Plots pane.
+This boxplot uses columns already present in `clean_data`. The horizontal axis identifies each category, so the legend would repeat those labels.
 
 ```r
 distribution_plot <- ggplot(
