@@ -4,7 +4,7 @@ An agent skill for clinicians who know basic R and want short scripts they can r
 
 The 13 rules cover writing, refactoring, and reviewing R code. Use short `%>%` pipelines for steps that read clearly together. Keep variables the calculation needs and name intermediate results when they help explain a step, even if they are used only once. Write important settings directly in the calls they affect. Scripts preview figures directly and add export code only when a figure file is requested.
 
-One-off steps stay in the main script so you can run them line by line. A small shared function can help when the same calculation appears in several places. The task determines the analysis method and its parameters.
+One-off steps stay in the main script so you can run them line by line. Work on whole columns and summarize groups together. Save loops for genuinely separate operations such as writing one file per sample. Routine scripts read the stated inputs directly. A small shared function can help when the same calculation appears in several places. The task determines the analysis method and its parameters.
 
 ## Install
 
