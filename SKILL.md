@@ -15,7 +15,7 @@ Organize longer scripts in execution order. Name a section after the task, such 
 
 ### 2. Follow tidyverse style
 
-Use short `%>%` pipelines for related data frame transformations. Familiar base R indexing, `match()`, and `intersect()` work well for matrices and alignment. Specify the key when joining tables. Give a distinct analysis step its own statement. For example, prepare `model_data` where the reader can inspect it, then fit the model. Keep expressions such as `sum(is.na(score))` on one line.
+Use short `%>%` pipelines for related data frame transformations. Familiar base R indexing, `match()`, and `intersect()` work well for matrices and alignment. Specify the key when joining tables. Give data import, filtering, and model fitting their own runnable statements. Name the model input before passing it to the fitting function, even if it is only used once. Keep expressions such as `sum(is.na(score))` on one line.
 
 Use `<-`, two-space indentation, and full `TRUE` and `FALSE` values. Keep short calls on one line and break long calls by argument. Keep related statements together and separate steps with a blank line.
 
