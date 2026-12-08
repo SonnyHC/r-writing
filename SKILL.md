@@ -28,7 +28,7 @@ Place each diagnostic plot immediately before the decision it informs. Plot a re
 
 ### 3. Use meaningful snake_case names
 
-- Use English snake_case for variables and new columns, such as `raw_data`, `clean_data`, `summary_result`, and `trend_plot`. When the user requests custom functions, apply the same rule to their names and parameters.
+- Use English snake_case for variables and new columns, such as `raw_data`, `clean_data`, `summary_result`, and `trend_plot`. Use the same convention for custom functions and their parameters.
 - Do not use single letters, pinyin, or vague names such as `p`, `M`, `x`, `shuju`, or `data1`. Avoid names such as `data` and `exp` that shadow common functions.
 - Keep fixed R API parameter names, as in `aes(x = ..., y = ...)`. The naming rule applies to names you create.
 - Rename imported fields explicitly when needed. Preserve the meaning of the data values.
@@ -94,8 +94,8 @@ Beyond headings, use comments to explain important decisions. For example, "Fix 
 - Use less familiar functions when they offer a practical benefit, such as implementing the needed operation directly, substantially reducing code or manual work, or improving efficiency. At first use, add one comment explaining the function's purpose and why it was chosen.
 - When functionality and effort are similar, choose the approach the user knows better and can read more easily. Avoid adding packages or abstractions just for code style.
 - Keep data handling and formatting consistent throughout. Combine familiar base R and tidyverse functions as appropriate. Do not use `attach()`.
-- Prefer existing vectorized functions and suitable data transformations. Use clear conventional `for` loops for simple repeated operations, with meaningful snake_case loop variables.
-- Write the main script in the order you would teach it. Readers should be able to run each step and edit its filter or function arguments there, without tracing them through mode switches or configuration tables.
+- Write one-off analyses directly in the main script, in execution order, with filters and settings on the lines they affect. Define a small function when the user asks for one, an API requires one, or the same sequence of steps occurs in several places and a shared function makes the script easier to read. Use an existing function when it fits.
+- Prefer a vectorized call or grouped summary for batch calculations. For example, `colMeans(score_data, na.rm = TRUE)` gives the mean of each numeric column in a table of scores. When a `map()` or `lapply()` call or a pipeline contains nested anonymous functions or branches, lay out the repeated steps in a plain `for` loop. Give the loop variable and any results readers may want to inspect descriptive names.
 - Call analysis, plotting, and export functions directly. Let read and write functions report the common errors they already handle. Omit preflight checks, rule tables, and wrappers that do not inform an analysis decision.
 - Check results where they guide the next step. For example, use `table()` to inspect group sizes or check sample pairing before a paired analysis. If several steps genuinely require the same file operation, write it once.
 
