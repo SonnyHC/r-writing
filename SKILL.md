@@ -30,7 +30,7 @@ Follow the order in which the reader makes decisions. Place diagnostic plots use
 
 - Prefer `%>%` for data frame transformations and retain it as the default pipe. Combine it with familiar base R functions when that makes the code easy to understand and edit.
 - Prefer `select()`, `filter()`, `mutate()`, `summarise()`, `arrange()`, `pivot_longer()`, and `*_join()` with explicit join keys.
-- Combine consecutive transformations in a short pipeline when they read clearly together. Split the pipeline when a named intermediate would help the reader follow a step.
+- Give each statement one clear purpose. If an inner call or indexing expression performs a distinct step, or readers may want to inspect or change its result, name that result and use it in the next statement. For example, select the rows for a model into `model_data`, then pass it to the fitting function. Keep short pipelines that read in order. Keep `sum(is.na(values))` on one line because it reads as “count the missing values.”
 - For matrix subsetting, alignment, and merging, use familiar base R operations such as indexing, `match()`, `intersect()`, and `cbind()`. Write steps that are easy to run individually. Avoid repeated data structure conversions just to add a pipe.
 - Organize code into short blocks that follow the analysis steps. Keep statements for the same step together, separate steps with a blank line, and format similar operations consistently.
 - Use `<-` for assignment, two-space indentation, and full `TRUE`/`FALSE` values. Keep short ordinary function calls on one line. Break long calls across lines by argument or logical level. For ggplot, follow the layer and mapping layout in rule 4.
@@ -104,7 +104,7 @@ Keep the section headings and comment only on important decisions. Explain why a
 - When functionality and effort are similar, choose the approach the user knows better and can read more easily. Avoid adding packages or abstractions just for code style.
 - Keep data handling and formatting consistent throughout. Combine familiar base R and tidyverse functions as appropriate. Do not use `attach()`.
 - Prefer existing vectorized functions and suitable data transformations. Use clear conventional `for` loops for simple repeated operations, with meaningful snake_case loop variables.
-- When a reader finds a script hard to follow or asks to work from a tutorial, put the operations in the main script in execution order. Make the filter or function argument to edit easy to find. Give distinct steps their own lines and avoid mode switches or configuration tables that obscure which statements run.
+- Write the main script in the order you would teach it. Readers should be able to run each step and edit its filter or function arguments there, without tracing them through mode switches or configuration tables.
 - Call analysis, plotting, and export functions directly. Let read and write functions report the common errors they already handle. Omit preflight checks, rule tables, and wrappers that do not inform an analysis decision.
 - Check results where they guide the next step. For example, use `table()` to inspect group sizes or check sample pairing before a paired analysis. If several steps genuinely require the same file operation, write it once.
 
