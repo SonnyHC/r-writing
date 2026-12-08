@@ -9,7 +9,7 @@ Write for a clinician who will run and edit the code. Identify the available inp
 
 ## Choose the scope
 
-**One package or one step.** Use the package's public interface and extract the requested result from its return value. With the input already available, start at the call, show the settings that affect the result, and stop at the requested object. This usually takes a few statements. When a user pastes a whole script to ask how one package works, show that operation alone. If a single-step example runs past a dozen lines, look for unrequested imports, QC, batching, preview switches, plots, or exports. Remove the extra work. Use length as a cue to review scope. Keep statements legible and independently runnable.
+**One package or one step.** Use a public interface available in the target environment. Extract the result the package already returns. Before choosing a shorter return mode, check the installed help or signature and confirm its output columns and order. Do this during verification. With the input already available, start at the call, show the settings that affect the result, and stop at the requested object. This usually takes a few statements. When a user pastes a whole script to ask how one package works, show that operation alone. If a single-step example runs past a dozen lines, look for unrequested imports, QC, batching, preview switches, plots, or exports. Remove the extra work. Use length as a cue to review scope. Keep statements legible and independently runnable.
 
 For example, given a numeric matrix `measurements` with observations in rows, this returns the first two standardized PCA score columns.
 
