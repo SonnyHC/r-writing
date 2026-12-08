@@ -2,9 +2,14 @@
 
 An agent skill for clinicians who know basic R and want short scripts they can run and edit one section at a time.
 
-The 13 rules cover writing, refactoring, and reviewing R code. Use short `%>%` pipelines for steps that read clearly together. Keep variables the calculation needs and name intermediate results when they help explain a step, even if they are used only once. Write important settings directly in the calls they affect. Scripts preview figures directly and add export code only when a figure file is requested.
+For a question about one package, start with the object already in memory, call the package function, and extract the requested result. A clinician should be able to run those lines in Positron and see where to change a setting. For example, these two lines give the first two standardized PCA scores for each row of a numeric matrix.
 
-One-off steps stay in the main script so you can run them line by line. Work on whole columns and summarize groups together. Save loops for genuinely separate operations such as writing one file per sample. Routine scripts read the stated inputs directly. A small shared function can help when the same calculation appears in several places. The task determines the analysis method and its parameters.
+```r
+pca_fit <- prcomp(measurements, center = TRUE, scale. = TRUE)
+pca_scores <- pca_fit$x[, c("PC1", "PC2"), drop = FALSE]
+```
+
+When the request calls for a full workflow, the 13 rules also cover batch processing, statistical settings, journal-style plots, and file outputs. A rewrite preserves the results and operating behavior the user relies on.
 
 ## Install
 
@@ -23,7 +28,7 @@ $r-writing Refactor this R script so I can run it section by section.
 Keep the analysis unchanged and improve the plots for a journal article.
 ```
 
-In longer scripts, comment headings name the steps of the task. Short snippets can start directly with code. Diagnostic plots appear before the choices they guide, and result plots appear near the calculations they show. When a project is already open at its root, the script uses relative paths directly. The response starts with the code, followed by short notes on input format, parameters to edit, and outputs.
+Short snippets start directly with code. Longer scripts use headings that name the task. Usage notes identify the input, the settings to edit, and where to find the result.
 
 Colors and layouts follow the data and the purpose of each figure. The skill keeps necessary labels and statistical annotations while trimming repeated explanations inside plots.
 

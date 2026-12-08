@@ -1,4 +1,4 @@
 interface:
   display_name: "R-writing"
   short_description: "Short R scripts for clinicians who know basic R"
-  default_prompt: "Use $r-writing to write a short R script I can run section by section. Work directly on the stated inputs with column operations and grouped summaries. Omit unnecessary loops, defensive checks, and fallback modes. Use familiar functions, keep parameters where I can edit them, and include brief usage notes and journal-style plots when needed."
+  default_prompt: "Use $r-writing to show the direct package call on my existing input and stop at the result I asked for. Keep consequential settings visible and the code easy to run line by line. Include batching, plots, and files when my task needs them."

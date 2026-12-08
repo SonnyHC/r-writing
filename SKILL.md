@@ -1,111 +1,41 @@
 ---
 name: r-writing
-description: Write, refactor, and review R scripts for clinicians who know basic R. Write a direct workflow for the stated inputs. Omit defensive checks and fallback modes by default. Use column operations and grouped summaries. Reserve loops for work that must run item by item. Keep parameters editable and figures journal-ready.
+description: Write, simplify, and review R code for clinicians who know basic R. Give a small runnable example for a package operation, starting with the available object and ending at the requested result. Include batch processing and file outputs only as needed.
 ---
 
 # R-writing
 
-Write for clinicians who know basic R and want to run, inspect, and edit their own analyses. Give them one workflow they can run from top to bottom on the stated inputs. Aim for zero defensive `if` statements in an ordinary script. Keep filters and group definitions that implement the analysis. When refactoring, preserve results and behavior the user relies on.
+Write for a clinician who will run and edit the code. Identify the available input, the package call that does the work, and the requested result. Write that path first. Add only the steps it actually needs.
+
+## Choose the scope
+
+**One package or one step.** Use the package's public interface and extract the requested result from its return value. With the input already available, start at the call, show the settings that affect the result, and stop at the requested object. This usually takes a few statements. When a user pastes a whole script to ask how one package works, show that operation alone. If a single-step example runs past a dozen lines, look for unrequested imports, QC, batching, preview switches, plots, or exports. Remove the extra work. Use length as a cue to review scope. Keep statements legible and independently runnable.
+
+For example, given a numeric matrix `measurements` with observations in rows, this returns the first two standardized PCA score columns.
+
+```r
+pca_fit <- prcomp(measurements, center = TRUE, scale. = TRUE)
+pca_scores <- pca_fit$x[, c("PC1", "PC2"), drop = FALSE]
+```
+
+**Batch or complete script.** Build on the same core calculation. If each sample needs its own fit or file operation, put the related steps in one flat loop. Reuse a fit, a key match, or a result table across outputs. In Positron, readers can usually inspect an intermediate by running through its assignment. For a new script, add a separate preview mode, recovery after a failure, or incremental saves when requested.
+
+**Refactoring.** Reconstruct the steps from the current request's inputs and outputs. Return the specific step when that is what the user wants. When simplifying a whole script, preserve its external behavior by default, including the input population, statistical settings, key order and uniqueness, randomness, output schema, and existing preview or incremental saves. Check how a shorter interface handles missing or duplicated keys before substituting it. Compare results against the original. Old assignments, comments, and status variables are implementation details unless a caller depends on them.
 
 ## Thirteen writing rules
 
-### 1. Organize code around the task
+1. **Organize around the task.** Start short snippets directly. In a long script, use concrete comment headings such as `# Match scores to samples`. Include import, cleaning, analysis, plots, and export sections as needed.
+2. **Write in execution order.** Prefer short `%>%` pipelines for related data frame transformations. Name imported data, subsets, and fits when the reader needs to inspect them. Pass a suitable existing object directly. Use `<-`, two-space indentation, and full `TRUE` and `FALSE` values. Keep short calls on one line, wrap long calls as needed, and give each statement one purpose.
+3. **Use meaningful names.** Write custom names in English snake_case. Avoid single letters, pinyin, numbered aliases, and names that shadow common functions. Preserve API names, the meaning of the data, and agreed output column names.
+4. **Lay out ggplot layers.** Give each layer its own line and each mapping in `aes()` its own line. Preview directly and use `print()` when drawing inside a loop. Save plots when requested.
+5. **Explain decisions in comments.** Comment on the unit of analysis, a matching key, or a filter when the reason matters. Let routine statements speak for themselves.
+6. **Keep dependencies and paths simple.** Load the packages used at the top. Use project-relative paths and `file.path()` for constructed names. Handle a missing optional dependency when the requested feature should work without it.
+7. **Keep objects with a purpose.** Name original inputs, results needed for comparisons, and intermediates worth inspecting. Update a working object within a stage. Reuse suitable data directly, and share a theme or palette across related plots.
+8. **Put settings where they are used.** State consequential parameters in the call. Apply a fixed threshold directly. When the threshold needs exploration, inspect distributions across samples and report counts before and after filtering. Set the seed before a random step. End a complete standalone script with `sessionInfo()`.
+9. **Calculate on whole columns.** Use a grouped summary for a table and row or column functions for a matrix. Make join and alignment keys explicit. Ordinary scripts default to zero defensive `if` statements. Let calls report errors. Threshold-based classification is part of the calculation. Keep requested validation and omit speculative guards, fallbacks, and status machinery. Define a function for genuinely shared multi-step logic, an API requirement, or an explicit request. Do not use `attach()`.
+10. **Put usage notes outside the code.** Briefly identify the input, the line to edit, and where to find the result. When the user asks for code only, give just the code.
+11. **Lead with code.** Return a snippet for a step or a runnable `.R` file when requested. Keep mock data, assertions, timings, logs, and comparison runs in the verification work unless the user requests them.
+12. **Design figures for journal articles.** Choose colors for the data and keep categories consistent across plots. Check type size, spacing, overlap, and clipping at preview or export size.
+13. **Keep figure text brief.** Retain axis names and units, necessary legends, and statistical annotations. Put methods and interpretation outside the figure. Add selective labels or a short title when needed.
 
-Organize longer scripts in execution order. Name a section after the task, such as `# Match paired samples`. A short snippet can start directly with code. A full workflow may cover packages, import, cleaning, analysis, plotting, and export. Use the steps the task needs. Put a diagnostic plot before the decision it informs and a result plot near its calculation.
-
-### 2. Follow tidyverse style
-
-Use short `%>%` pipelines for related data frame transformations. Familiar base R indexing, `match()`, and `intersect()` work well for matrices and alignment. Specify the key when joining tables. Give data import, filtering, and model fitting their own runnable statements. Name the model input before passing it to the fitting function, even if it is only used once. Keep expressions such as `sum(is.na(score))` on one line.
-
-Use `<-`, two-space indentation, and full `TRUE` and `FALSE` values. Keep short calls on one line and break long calls by argument. Keep related statements together and separate steps with a blank line.
-
-### 3. Use meaningful snake_case names
-
-Use English snake_case for new variables, columns, functions, and parameters, such as `visit_data` and `mean_score`. Do not use single letters or pinyin for names you create. Avoid names like `data1` or names that shadow common functions. Preserve API argument names, the meaning of imported values, and agreed output column names.
-
-### 4. Put ggplot layers and mappings on separate lines
-
-- Put `ggplot()`, each `geom_*()` and `stat_*()`, scales, coordinates, labels, and themes on separate lines or in separate multiline calls. Place `+` at the end of the preceding line.
-- Put each mapping argument inside `aes()` on its own line. Keep multiple layers or mappings off the same line.
-- Split calls to `labs()`, `theme()`, and geometric layers across lines when they have several arguments.
-- Preview figures directly. Inside a loop or function, use `print(plot_object)` to display a ggplot.
-- Add export calls such as `ggsave()` or `pdf()` only when the user requests a figure file.
-
-This boxplot uses columns already present in `clean_data`. The horizontal axis identifies each category, so the legend would repeat those labels.
-
-```r
-distribution_plot <- ggplot(
-  clean_data,
-  aes(
-    x = category,
-    y = measured_value,
-    fill = category
-  )
-) +
-  geom_boxplot(show.legend = FALSE) +
-  labs(
-    x = NULL,
-    y = "Measured value"
-  )
-print(distribution_plot)
-```
-
-### 5. Explain the purpose in comments
-
-Explain choices the reader needs to understand, such as the pairing key, the units, or the reason for a statistical method. Ordinary reads, assignments, and plots can speak for themselves.
-
-### 6. Load packages at the top and write paths where they are used
-
-Load the packages the script uses at the top with `library()`. Use `requireNamespace()` for an optional feature when the task explicitly allows running without that package. Put project-relative paths in the calls that use them. Use `file.path()` to assemble paths when needed. If the working directory must change, set it once before import.
-
-### 7. Name useful results and share plot settings when needed
-
-Keep original inputs, stage results worth revisiting, and intermediate values that explain a calculation, such as `follow_up_days`. Within one stage, a working object can be updated in place. Plot or export an existing object directly and omit aliases such as `plot_data <- clean_data`.
-
-Define a common theme or palette before the first plot that shares it. Write single-plot settings in their layers. Name categorical colors for the actual groups.
-
-### 8. Write parameters where they are used
-
-Put paths, groups, thresholds, confidence levels, and statistical methods where they apply, as in `p.adjust(p_value, method = "BH")`. Name a setting separately when several steps share it, its name explains units, or the user requests centralized configuration.
-
-Use thresholds fixed by the study plan. For an undecided threshold, show the distribution or summary first, keeping sample differences visible. Let the reader run that part on its own, then enter the chosen value in the filter and report counts before and after. Set an explicit seed immediately before a random step. End a complete script with `sessionInfo()`.
-
-### 9. Write the steps as you would demonstrate them
-
-- Work through a single object in the main script, one runnable step at a time. Use `dim()`, `table()`, or a plot where the reader needs to see the data. Put filters in `filter()` or an index, and keep settings on the line the reader will edit.
-- Calculate on whole columns and summarize a table by group. When the output should contain one row per group, `group_by()` and `summarise()` can do the calculation together. For a matrix, use functions such as `rowSums()` and `colMeans()`. Preserve the original statistic, grouping, and output order.
-- Use a short, flat loop only for genuinely separate reads, writes, model fits, or sequential steps that an existing function does not handle directly. Keep related operations for each item together. Work directly on the sample in a single-sample example. Avoid hiding iteration in nested `map()`, `lapply()`, or custom functions.
-- Call package functions directly and let ordinary errors stop at the failing line. Add branches for alternative workflows, validation, recovery after failure, or a separate preview only when the task calls for that behavior. If some inputs are known to be ineligible, select the eligible ones once before processing. A logical expression or `if_else()` can classify observations by a threshold.
-- Use familiar base R, tidyverse, or domain-specific functions. Briefly explain a less familiar choice when needed. Define a small function when requested, required by an interface, or helpful for reusing the same multi-step calculation. Do not use `attach()`.
-
-For example, count visits and calculate the mean score in each group of an existing follow-up table.
-
-```r
-group_summary <- visit_data %>%
-  group_by(treatment_group) %>%
-  summarise(
-    n_visits = n(),
-    mean_score = mean(score, na.rm = TRUE),
-    .groups = "drop"
-  )
-```
-
-### 10. Add brief usage notes
-
-Follow the code with three short notes covering the input file or object and required columns, the actual statements to edit, and where to view or find the outputs. Keep notes for a fragment local to that fragment.
-
-### 11. Lead with code and omit chatter
-
-Match the scope of the request. For a single step, give the changed step. For a complete analysis, give a runnable script. Deliver a `.R` file when requested. Put code before usage notes. Use known paths and fields, and ask only for missing information that affects the implementation.
-
-### 12. Use journal-style figures and inspect the preview
-
-Use a journal style. Choose colors for the data and the purpose of the figure, keeping the same category consistent across plots. In the preview check type size, spacing, legends, overlap, and clipping. When exporting, inspect at the requested dimensions.
-
-### 13. Keep text inside figures concise
-
-Keep axis labels and units, necessary legends, panel labels, and requested statistical annotations. Label only points of interest and omit a legend when the axis already identifies each category. Put methods, parameters, and interpretations outside the figure. A standalone figure may need a short title.
-
-## Check before returning
-
-Review control flow, including code inherited from a draft. Replace simple row or group loops with column calculations or grouped summaries. Remove guards, error wrappers, and status variables for hypothetical inputs, errors the next call already reports, or unrequested modes. Keep useful intermediate results, inspect any figure previews, and add the usage notes from rule 10.
+Read from the first line to the result before delivering. Remove code that supports neither the computation nor a requested output. Look first for repeated copies of a column, manual reconstruction of a package result, and wrappers around a single operation. Deliver the version requested and keep its layout easy to step through.
