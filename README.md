@@ -23,7 +23,7 @@ $r-writing Refactor this R script so I can run it section by section.
 Keep the analysis unchanged and improve the plots for a journal article.
 ```
 
-Complete scripts load packages, import data, clean data, run the analysis, visualize, and export results in six sections. When a project is already open at its root, the script uses relative paths directly. The response starts with the code, followed by short notes on input format, parameters to edit, and outputs.
+In longer scripts, comment headings name the steps of the task. Short snippets can start directly with code. Diagnostic plots appear before the choices they guide, and result plots appear near the calculations they show. When a project is already open at its root, the script uses relative paths directly. The response starts with the code, followed by short notes on input format, parameters to edit, and outputs.
 
 Colors and layouts follow the data and the purpose of each figure. The skill keeps necessary labels and statistical annotations while trimming repeated explanations inside plots.
 

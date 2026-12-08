@@ -1,6 +1,6 @@
 ---
 name: r-writing
-description: Write, refactor, and review R scripts for clinicians who know basic R. Use familiar functions, short tidyverse pipelines, and descriptive variables for calculations and intermediate results. Put parameters where the reader will edit them. Organize full scripts into six sections and design figures for journal articles.
+description: Write, refactor, and review R scripts for clinicians who know basic R. Use familiar functions, short tidyverse pipelines, and descriptive variables for calculations and intermediate results. Put parameters where the reader will edit them. Organize longer scripts by the steps of the task and design figures for journal articles.
 ---
 
 # R-writing
@@ -9,22 +9,13 @@ Write for clinicians who know basic R and want to run, inspect, and edit their o
 
 ## Thirteen writing rules
 
-### 1. Organize code into six sections
+### 1. Organize code around the task
 
-Use these comment headings for the main sections of a complete script, each on its own line.
+In longer scripts, give each major step a comment heading that names the task, such as `# Compare groups at baseline`. Arrange the steps in the order the reader runs them. Short snippets can start directly with code.
 
-```r
-# 1. Load packages
-# 2. Import data
-# 3. Clean data
-# 4. Run analysis
-# 5. Visualize
-# 6. Export results
-```
+One possible outline for a full workflow is to load packages, import data, clean data, run the analysis, visualize results, and export requested outputs.
 
-Load the required packages at the top. Read inputs with paths in the read calls, then group the cleaning steps together. Run the analysis in order using familiar functions, vectorized expressions, or clear loops. Set plot options near the plots. Save the requested outputs together and finish with `sessionInfo()`.
-
-Follow the order in which the reader makes decisions. Place diagnostic plots used to choose settings immediately before the relevant filter or model. Put plots that present results in the visualization section. When the user asks for a function or plotting fragment, return that fragment with the relevant section heading.
+Place each diagnostic plot immediately before the decision it informs. Plot a result near the step that produces it.
 
 ### 2. Follow tidyverse style
 
@@ -71,11 +62,11 @@ print(distribution_plot)
 
 ### 5. Explain the purpose in comments
 
-Keep the section headings and comment only on important decisions. Explain why a step is written that way. For example, "Fix the category order to keep it consistent across plots" explains a choice that the code alone might leave unclear.
+Beyond headings, use comments to explain important decisions. For example, "Fix the category order to keep it consistent across plots" explains a choice that the code alone might leave unclear.
 
 ### 6. Load packages at the top and write paths where they are used
 
-- Keep all package-loading statements in the opening "Load packages" section. Use `package::function()` later when it helps identify a function's source.
+- Keep all package-loading statements at the top of the script. Use `package::function()` later when it helps identify a function's source.
 - Load required packages with `library()` at the top. For optional features, store an availability flag from `requireNamespace(..., quietly = TRUE)` there, then call functions through `package::function()`. Omit custom wrappers for package loading.
 - Include only the working directory and the files the script reads or writes. When running from the project root, use relative paths directly, as in `read.csv("data/input.csv")`. If the working directory needs to change, call `setwd()` once before import.
 - Use `file.path()` to combine a directory and a file name when iterating over files. For routine reads and writes, call the relevant function directly. Omit directory discovery, fallback paths, and checks before each file operation.
@@ -84,7 +75,7 @@ Keep the section headings and comment only on important decisions. Explain why a
 
 - Keep variables the calculation needs, such as a fitted model or a running total in a loop. A named intermediate can make a step easier to follow even when it is used only once. Also keep results the reader wants to inspect, reuse, or export.
 - Within a stage, the same working object can be updated at each step. Keep separately named stage results when you need to revisit, compare, or reuse them. Remove redundant aliases and duplicate copies. Use the existing data frame directly when it already contains the columns for the next step or plot.
-- Define and reuse `plot_theme` and `plot_colors` near the plots in "Visualize" when several figures share them. Put settings for a single plot directly in its layers. Use named vectors for categorical colors, with names matching the actual categories. Write dimensions, point sizes, opacity, and similar values where they are used.
+- When several figures share `plot_theme` or `plot_colors`, define them near the first plot that uses them. Put settings for a single plot directly in its layers. Use named vectors for categorical colors, with names matching the actual categories. Write dimensions, point sizes, opacity, and similar values where they are used.
 
 ### 8. Write parameters where they are used
 
